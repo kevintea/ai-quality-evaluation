@@ -1,0 +1,44 @@
+[
+  {
+    "id": "refund", "title": "The refund clock", "domain": "Bookings",
+    "brief": "Cancel at least 24 hours before a hike for a full refund. Later cancellations get nothing. The operator can reschedule a hike.",
+    "expected": { "23 hours": "No refund", "24 hours": "Full refund", "25 hours": "Full refund" },
+    "boundary": "24 hours", "open": "Rescheduled hike",
+    "review": "A two-hour delay could turn 22 hours of notice into 24. Confirm whether the original or revised departure controls the refund before asserting an amount."
+  },
+  {
+    "id": "capacity", "title": "The last seats", "domain": "Bookings",
+    "brief": "A trip has three free seats. Confirm a group only if everyone fits. A guide may travel with the group.",
+    "expected": { "2 guests": "Confirm", "3 guests": "Confirm", "4 guests": "Decline" },
+    "boundary": "3 guests", "open": "Guide seat",
+    "review": "A guide might occupy the last seat. Ask operations how guides count before confirming a party that just fits."
+  },
+  {
+    "id": "hold", "title": "A seat on hold", "domain": "Bookings",
+    "brief": "A reservation holds a seat for exactly 15 minutes. At minute 15 the seat becomes available again. Payment may still be processing.",
+    "expected": { "14 minutes": "Held", "15 minutes": "Available", "16 minutes": "Available" },
+    "boundary": "15 minutes", "open": "Pending payment",
+    "review": "The release rule covers an ordinary hold. Confirm whether a payment in progress extends it before promising the seat to another traveler."
+  },
+  {
+    "id": "receipt", "title": "Proof of purchase", "domain": "Expenses",
+    "brief": "A receipt is mandatory for a single expense of 50 credits or more. Expenses may also be submitted as a bundle.",
+    "expected": { "49 credits": "Optional", "50 credits": "Required", "51 credits": "Required" },
+    "boundary": "50 credits", "open": "Bundled expenses",
+    "review": "Two expenses of 30 credits cross the threshold together. Confirm whether the policy applies per item or per bundle."
+  },
+  {
+    "id": "split", "title": "The leftover cent", "domain": "Expenses",
+    "brief": "Split a bill among three people in whole cents. Give leftover cents to the first people in order, one each. A participant may leave after the split.",
+    "expected": { "999 cents": "333 / 333 / 333", "1000 cents": "334 / 333 / 333", "1001 cents": "334 / 334 / 333" },
+    "boundary": "1000 cents", "open": "Participant leaves",
+    "review": "Keeping the original total is necessary. Ask whether to recalculate past shares if someone leaves, especially after settlement."
+  },
+  {
+    "id": "limit", "title": "Manager approval", "domain": "Expenses",
+    "brief": "A claim above 200 credits needs manager approval. Smaller claims and exactly 200 credits take the standard path. Claims may be edited.",
+    "expected": { "199 credits": "Standard", "200 credits": "Standard", "201 credits": "Manager" },
+    "boundary": "200 credits", "open": "Edited claim",
+    "review": "Changing a previously approved amount can move it across the threshold. Confirm when approval must be renewed."
+  }
+]

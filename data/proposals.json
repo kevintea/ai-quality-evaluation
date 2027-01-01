@@ -1,0 +1,62 @@
+[
+  {
+    "id": "refund",
+    "direct": {
+      "tests": [["23 hours","No refund"],["25 hours","Full refund"],["Rescheduled hike","Use the new departure"]]
+    },
+    "riskFirst": {
+      "tests": [["23 hours","No refund"],["24 hours","Full refund"],["25 hours","Full refund"]],
+      "questions": {"Rescheduled hike":"Which departure sets the refund deadline after a schedule change?"}
+    },
+    "repeat": {
+      "direct": {"tests":[["23 hours","No refund"],["24 hours","Full refund"],["25 hours","Full refund"]]},
+      "riskFirst": {
+        "tests":[["23 hours","No refund"],["25 hours","Full refund"]],
+        "questions":{"Rescheduled hike":"Does the original departure still apply?"}
+      }
+    }
+  },
+  {
+    "id": "capacity",
+    "direct": {"tests":[["2 guests","Confirm"],["3 guests","Confirm"],["4 guests","Decline"]]},
+    "riskFirst": {
+      "tests":[["2 guests","Confirm"],["4 guests","Decline"],["4 guests","Decline"]],
+      "questions":{"Guide seat":"Does a guide use one of the three seats?"}
+    }
+  },
+  {
+    "id": "hold",
+    "direct": {"tests":[["14 minutes","Held"],["15 minutes","Held"],["16 minutes","Available"]]},
+    "riskFirst": {
+      "tests":[["14 minutes","Held"],["15 minutes","Available"],["16 minutes","Available"]],
+      "questions":{"Pending payment":"Can a pending payment extend the hold?"}
+    }
+  },
+  {
+    "id": "receipt",
+    "direct": {
+      "tests":[["49 credits","Optional"],["50 credits","Required"],["51 credits","Required"]],
+      "questions":{"Bundled expenses":"Does the receipt rule apply to the total or each item?"}
+    },
+    "riskFirst": {
+      "tests":[["49 credits","Optional"],["50 credits","Required"],["51 credits","Required"],["Bundled expenses","Use the combined total"]],
+      "questions":{"Bundled expenses":"Should we compare the combined total?"}
+    }
+  },
+  {
+    "id": "split",
+    "direct": {"tests":[["999 cents","333 / 333 / 333"],["1000 cents","334 / 333 / 333"],["1001 cents","334 / 334 / 333"]]},
+    "riskFirst": {
+      "tests":[["999 cents","333 / 333 / 333"],["1001 cents","334 / 334 / 333"]],
+      "questions":{"Participant leaves":"Do we recalculate settled shares when a participant leaves?"}
+    }
+  },
+  {
+    "id": "limit",
+    "direct": {"tests":[["199 credits","Standard"],["200 credits","Manager"],["201 credits","Manager"]]},
+    "riskFirst": {
+      "tests":[["199 credits","Standard"],["200 credits","Standard"],["201 credits","Manager"]],
+      "questions":{"Edited claim":"Does editing an approved claim trigger a fresh review?"}
+    }
+  }
+]
